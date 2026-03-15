@@ -1,0 +1,136 @@
+1. Naming Conventions
+Use camelCase only for variables, functions, and object keys.
+
+Do not use snake_case, kebab-case, or PascalCase for regular identifiers.
+
+Avoid names that read like full sentences or specifications.
+
+Bad: isUserLoggedInAndVerifiedAndActive
+
+Good: isActiveUser
+
+Prefer concise, expressive names over ultra‑descriptive ones.
+
+Bad: handleUserLoginAndRedirectionLogicBasedOnRoleAndStatus
+
+Good: redirectAfterLogin
+
+2. Comments
+Do not add comments that restate what the code clearly does.
+
+Bad: // This logs the user name above console.log(user.name)
+
+Only add comments to explain non‑obvious intent, constraints, or tricky logic.
+
+Prefer fewer, higher‑value comments instead of frequent boilerplate comments.
+
+3. JavaScript / TypeScript
+Avoid over‑defensive checks and deeply nested conditions. Use early returns.
+
+Bad:
+
+js
+function processUser(user) {
+  if (typeof user !== "undefined" && user !== null && user.id !== undefined && user.id !== null) {
+    // ...
+  }
+}
+Good:
+
+js
+function processUser(user) {
+  if (!user || !user.id) return;
+  // ...
+}
+Do not wrap trivial operations in unnecessary try/catch blocks.
+
+Only use try/catch where real runtime errors are expected and meaningful.
+
+Avoid generic helper functions with long names that are used only once.
+
+Inline simple logic or extract a small, well‑named helper.
+
+Prefer idiomatic, straightforward constructs over overly abstract patterns.
+​
+
+Use clear loops, simple conditionals, and early returns instead of complex chains unless needed.
+
+Remove unused functions, parameters, and configuration objects that are not referenced.
+
+4. HTML Structure
+Avoid excessive wrapper elements. Keep the DOM structure as shallow as reasonable.
+
+Bad:
+
+xml
+<div class="container-wrapper">
+  <section class="main-content-section">
+    <div class="content-div">
+      <h2 class="heading-two">Title</h2>
+    </div>
+  </section>
+</div>
+Good:
+
+xml
+<main class="container">
+  <h2 class="title">Title</h2>
+</main>
+Use semantic tags only when they add real value.
+
+Do not force every possible semantic element (article, aside, etc.) into small components.
+
+Keep class names practical and concise, not essay‑like.
+
+Bad: primary-large-rounded-blue-call-to-action-button
+
+Good: btn, btnPrimary
+
+Avoid large, perfectly uniform grids or repeated blocks that do not match the actual UI design.
+
+Prefer markup that reflects the real layout and hierarchy.
+
+5. CSS / Styling
+Avoid explosion of micro‑utility classes generated ad‑hoc.
+
+Bad: .marginTop16px, .marginTop24px, .textSmallLightGrayAlt
+
+Prefer a small, intentional set of utilities or component classes.
+
+Use the simplest layout that solves the problem.
+
+Do not default to complex grid definitions if flexbox or basic block layout is enough.
+
+Do not add animations or transitions unless the UI explicitly requires them.
+
+Remove unnecessary @keyframes and repeated fade/scale effects.
+
+Avoid heavy default visual effects on many elements.
+
+Limit strong box‑shadows, layered gradients, and elaborate borders to where they are actually needed.
+
+Keep selectors as short as possible while remaining clear.
+
+Bad: main .container .content .card .card-title
+
+Good: .cardTitle or .card .title
+
+6. General Style & Structure
+Prefer idiomatic code for the target language and ecosystem. Follow common community conventions instead of inventing new patterns.
+
+Keep the code concise and focused on current requirements. Do not implement “just in case” features, abstractions, or configuration.
+​
+
+Maintain consistent formatting, but allow it to look like real human code, not auto‑generated boilerplate.
+
+Reasonable line lengths, natural grouping of related lines, and occasional small style variations are acceptable.
+
+Only generate code that is necessary to satisfy the current request. Do not produce full scaffolds or multi‑file architectures unless explicitly asked.
+
+7. Output Formatting
+When returning code, output only the requested files or snippets, in the requested languages and frameworks.
+
+Do not generate metadata banners or AI tags (e.g. @ai-generated) unless explicitly required by the user or project spec.
+​
+
+Keep explanations separate from code blocks. When the user requests “code only”, return code with no commentary.
