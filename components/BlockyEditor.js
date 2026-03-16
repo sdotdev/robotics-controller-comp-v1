@@ -36,7 +36,6 @@ export default function BlocklyEditor() {
     const runBrain = () => {
         if (!workspaceRef.current) return;
 
-        // Ensure no highlighting prefix is left over
         javascriptGenerator.STATEMENT_PREFIX = null;
 
         const jsCode = javascriptGenerator.workspaceToCode(workspaceRef.current);
@@ -135,7 +134,7 @@ export default function BlocklyEditor() {
                 </div>
             </div>
 
-            {/* Removed TutorialPanel */}
+
         </div>
     );
 }

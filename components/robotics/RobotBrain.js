@@ -32,7 +32,7 @@ export function useRobotBrain() {
     onAlways: [],
     onInit: null
   });
-  
+
   const moveTimer = useRef(null);
 
   const move = useCallback((direction, distance) => {
@@ -41,7 +41,7 @@ export function useRobotBrain() {
       const ny = prev.y || 0;
       const speedFactor = Math.max(0.2, 1 - (prev.stats.defense / 15));
       const dist = Number(distance) * speedFactor;
-      
+
       let tx = nx;
       let ty = ny;
       if (direction === 'FORWARD') ty -= dist;
@@ -57,7 +57,7 @@ export function useRobotBrain() {
         lastCommand: `Move ${direction}`
       };
     });
-    
+
     if (moveTimer.current) clearTimeout(moveTimer.current);
     moveTimer.current = setTimeout(() => {
       setRobotState(prev => ({ ...prev, isMoving: false }));
@@ -75,25 +75,24 @@ export function useRobotBrain() {
 
   const shoot = useCallback(() => {
     setRobotState(prev => {
-      // Hit detection
+
       const dx = prev.enemy.x - (prev.x || 0);
       const dy = prev.enemy.y - (prev.y || 0);
       const targetAngle = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
-      
-      // Normalize angles to 0-360 for comparison
+
       const normGun = ((prev.gunAngle % 360) + 360) % 360;
       const normTarget = ((targetAngle % 360) + 360) % 360;
       const diff = Math.abs(normGun - normTarget);
       const isHit = diff < 5 || diff > 355; // 5 degree tolerance
 
-      return { 
-        ...prev, 
-        isShooting: true, 
+      return {
+        ...prev,
+        isShooting: true,
         lastCommand: 'Shoot',
         enemy: { ...prev.enemy, isHit: isHit || prev.enemy.isHit }
       };
     });
-    
+
     setTimeout(() => {
       setRobotState(prev => ({ ...prev, isShooting: false }));
     }, 200);
@@ -117,16 +116,16 @@ export function useRobotBrain() {
   const setAxeSpeed = useCallback((speed) => {
     const val = Number(speed);
     setRobotState(prev => {
-        if (prev.axeSpeed === val) return prev;
-        return { ...prev, axeSpeed: val, lastCommand: `Axe Speed ${speed}` };
+      if (prev.axeSpeed === val) return prev;
+      return { ...prev, axeSpeed: val, lastCommand: `Axe Speed ${speed}` };
     });
   }, []);
 
   const robotInit = useCallback((speed, defense, sensors) => {
     setRobotState(prev => ({
-        ...prev,
-        stats: { speed: Number(speed), defense: Number(defense), sensorRange: Number(sensors) },
-        lastCommand: 'Initialized'
+      ...prev,
+      stats: { speed: Number(speed), defense: Number(defense), sensorRange: Number(sensors) },
+      lastCommand: 'Initialized'
     }));
   }, []);
 
@@ -145,18 +144,18 @@ export function useRobotBrain() {
   }, []);
 
   const resetEnemy = useCallback(() => {
-     setRobotState(prev => ({
-        ...prev,
-        enemy: {
-            x: (Math.random() - 0.5) * 300,
-            y: (Math.random() - 0.5) * 300,
-            isHit: false
-        }
-     }));
+    setRobotState(prev => ({
+      ...prev,
+      enemy: {
+        x: (Math.random() - 0.5) * 300,
+        y: (Math.random() - 0.5) * 300,
+        isHit: false
+      }
+    }));
   }, []);
 
   const executeCode = (jsCode) => {
-    // reset callbacks
+
     callbacks.current = {
       onJoystickMove: null,
       onButtonA: null,
@@ -176,9 +175,9 @@ export function useRobotBrain() {
       onButtonA: (fn) => { callbacks.current.onButtonA = fn; },
       onButtonB: (fn) => { callbacks.current.onButtonB = fn; },
       onAlways: (fn) => { callbacks.current.onAlways.push(fn); },
-      onInit: (weapon, fn) => { 
+      onInit: (weapon, fn) => {
         if (weapon && weapon !== 'none') setWeapon(weapon);
-        callbacks.current.onInit = fn; 
+        callbacks.current.onInit = fn;
       },
       getEnemyX: () => robotState.enemy.x,
       getEnemyY: () => robotState.enemy.y,
@@ -187,16 +186,16 @@ export function useRobotBrain() {
       setWeapon,
       setAxeSpeed,
       robotInit,
-      // Safety no-op for removed feature
-      highlightBlock: () => {}
+
+      highlightBlock: () => { }
     };
 
     try {
-      // eslint-disable-next-line no-eval
+
       eval(jsCode);
-      // Run Init once
+
       if (callbacks.current.onInit) {
-          callbacks.current.onInit();
+        callbacks.current.onInit();
       }
     } catch (err) {
       console.error('Brain Error', err);
@@ -205,24 +204,22 @@ export function useRobotBrain() {
 
   useEffect(() => {
     const interval = setInterval(() => {
-        // Run Always callbacks
-        if (callbacks.current.onAlways) {
-            callbacks.current.onAlways.forEach(fn => {
-                try { fn(); } catch(e) { console.error('Loop Error', e); }
-            });
+
+      if (callbacks.current.onAlways) {
+        callbacks.current.onAlways.forEach(fn => {
+          try { fn(); } catch (e) { console.error('Loop Error', e); }
+        });
+      }
+
+      setRobotState(prev => {
+        let nextState = prev;
+
+        if (prev.weapon === 'axe' && prev.axeSpeed !== 0) {
+          nextState = { ...nextState, axeAngle: (nextState.axeAngle + nextState.axeSpeed) % 360 };
         }
 
-        // Auto-rotate axe if active
-        setRobotState(prev => {
-            let nextState = prev;
-            
-            // Auto-rotate axe
-            if (prev.weapon === 'axe' && prev.axeSpeed !== 0) {
-                nextState = { ...nextState, axeAngle: (nextState.axeAngle + nextState.axeSpeed) % 360 };
-            }
-
-            return nextState === prev ? prev : nextState;
-        });
+        return nextState === prev ? prev : nextState;
+      });
     }, 100);
     return () => clearInterval(interval);
   }, []);

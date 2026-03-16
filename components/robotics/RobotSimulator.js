@@ -56,7 +56,6 @@ export default function RobotSimulator({ state, triggers, isFocused }) {
     window.addEventListener('keydown', handleKeyDown);
     window.addEventListener('keyup', handleKeyUp);
 
-    // Movement loop
     const moveInterval = setInterval(() => {
       if (activeKeys.current.has('w') || activeKeys.current.has('arrowup')) triggers.joystick('FORWARD');
       if (activeKeys.current.has('s') || activeKeys.current.has('arrowdown')) triggers.joystick('BACKWARD');
@@ -78,7 +77,6 @@ export default function RobotSimulator({ state, triggers, isFocused }) {
     const enemyX = state.enemy?.x ?? 0;
     const enemyY = state.enemy?.y ?? 0;
 
-    // Find bounding box
     const minX = Math.min(robotX, enemyX) - margin;
     const maxX = Math.max(robotX, enemyX) + margin;
     const minY = Math.min(robotY, enemyY) - margin;
@@ -89,12 +87,10 @@ export default function RobotSimulator({ state, triggers, isFocused }) {
     const centerX = (minX + maxX) / 2;
     const centerY = (minY + maxY) / 2;
 
-    // Calculate scale
     const scaleX = containerSize.width / boundsWidth;
     const scaleY = containerSize.height / boundsHeight;
     const scale = Math.min(Math.max(Math.min(scaleX, scaleY), 0.5), 2);
 
-    // Viewport center
     const viewportCenterX = containerSize.width / 2;
     const viewportCenterY = containerSize.height / 2;
 
@@ -132,7 +128,7 @@ export default function RobotSimulator({ state, triggers, isFocused }) {
             transformOrigin: '0 0'
           }}
         >
-          {/* Grid Background */}
+
           <div
             className="absolute pointer-events-none opacity-20"
             style={{

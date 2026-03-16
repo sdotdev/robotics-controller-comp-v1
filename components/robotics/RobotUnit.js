@@ -4,7 +4,7 @@ export default function RobotUnit({ state }) {
       className="absolute w-14 h-14 bg-blue-700 rounded-xl flex items-center justify-center transition-transform duration-75 ease-linear z-10 border-4 border-black shadow-2xl"
       style={{ transform: `translate(${state.x || 0}px, ${state.y || 0}px)` }}
     >
-      {/* Rest of the component stays the same */}
+
       {state.isShielded && (
         <div className="absolute inset-[-10px] border-8 border-blue-400 rounded-full animate-pulse blur-md opacity-70"></div>
       )}
