@@ -153,7 +153,7 @@ export default function RobotSimulator({ state, triggers, isFocused }) {
       <div className="h-4 flex items-center justify-center">
         {state.isMoving && (
           <div className="text-blue-800 font-bold animate-pulse   text-[10px] tracking-widest">
-            Drive Active
+            Drive
           </div>
         )}
       </div>
